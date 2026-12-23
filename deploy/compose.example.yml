@@ -1,0 +1,18 @@
+# One till. The merchant key (avk_…) is made in the Messenger (My companies → the company → Merchant keys) and kept in
+# a 0600 file beside this one; the till's sales stay in its own data volume.
+services:
+  pos:
+    image: averato-pos
+    environment:
+      LEDGER_URL: ${LEDGER_URL:?the Ledger's merchant API, e.g. https://ledger.example.org/api/merchant}
+      PAY_PAGE: ${PAY_PAGE:?the payment page customers open, e.g. https://pay.example.org/pay}
+      MERCHANT_KEY_FILE: /run/secrets/merchant-key
+      NETWORK: ${NETWORK:-test network}
+      TZ: ${TZ:-Europe/Sofia}
+    volumes:
+      - ./merchant-key:/run/secrets/merchant-key:ro
+      - posdata:/data
+    ports: ["127.0.0.1:8795:8795"]
+    restart: unless-stopped
+volumes:
+  posdata:

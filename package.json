@@ -1,0 +1,11 @@
+{
+  "name": "averato-pos",
+  "version": "0.1.0",
+  "description": "Averato POS: a shop's till that takes AVER through merchant checkout (docs/MERCHANT_CHECKOUT.md)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.mjs", "test": "node --test test/*.test.mjs" },
+  "dependencies": { "qrcode": "1.5.4" },
+  "devDependencies": { "jsqr": "1.4.0" }
+}
